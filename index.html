@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>777 Royal Slots</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Trebuchet MS", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #090312;
+    overflow: hidden;
+  }
+
+  /* COMPACT NO-SCROLL PAYTABLE & INSTRUCTIONS INTRO */
+  #introWrap {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    background: radial-gradient(circle at top, #3b0764 0%, #140524 55%, #05010a 100%);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    transition: opacity 0.35s ease;
+    overflow: hidden;
+  }
+  #introWrap.hide {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pt-card {
+    width: 100%;
+    max-width: 400px;
+    background: linear-gradient(180deg, rgba(88, 28, 135, 0.5), rgba(15, 23, 42, 0.94));
+    border: 2px solid #facc15;
+    border-radius: 14px;
+    padding: 10px 12px;
+    box-shadow: 0 0 24px rgba(250, 204, 21, 0.25), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .pt-title {
+    text-align: center;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 1.55rem;
+    letter-spacing: 1.5px;
+    color: #fde047;
+    text-shadow: 0 0 10px #ff007f, 0 2px 0 #7f1d1d;
+    line-height: 1.1;
+  }
+  .pt-sub {
+    text-align: center;
+    font-size: 0.7rem;
+    color: #f9a8d4;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .pt-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .pt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(2, 6, 23, 0.82);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    border-radius: 8px;
+    padding: 5px 10px;
+  }
+  .pt-syms {
+    font-size: 1.12rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 900;
+    color: #f8fafc;
+  }
+  .pt-syms .any-txt {
+    color: #e2e8f0;
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-left: 2px;
+  }
+  .pt-syms .s7 {
+    font-family: Impact, sans-serif;
+    color: #ef4444;
+    -webkit-text-stroke: 0.8px #fde047;
+    text-shadow: 0 0 6px #ff007f;
+    font-size: 1.25rem;
+  }
+  .pt-syms .sbar {
+    font-family: Impact, sans-serif;
+    font-size: 0.7rem;
+    color: #fde047;
+    border: 1px solid #f472b6;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #020617;
+  }
+  .pt-pay {
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: #4ade80;
+    text-align: right;
+  }
+  .pt-pay.jack { color: #fde047; text-shadow: 0 0 8px rgba(250,204,21,0.6); }
+  .pt-pay.free { color: #38bdf8; }
+  .pt-note {
+    background: rgba(236, 72, 153, 0.14);
+    border: 1px dashed rgba(244, 114, 182, 0.55);
+    border-radius: 8px;
+    padding: 7px 10px;
+    color: #f1f5f9;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+  .pt-note strong { color: #fde047; }
+
+  #playNow {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    border-radius: 40px;
+    border: 2.5px solid #fef08a;
+    background: linear-gradient(180deg, #fb7185 0%, #e11d48 50%, #881337 100%);
+    color: #fff;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #4c0519, 0 0 20px rgba(244, 63, 94, 0.75);
+    flex-shrink: 0;
+  }
+  #playNow:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #4c0519;
+  }
+
+  #fx {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99;
+  }
+
+  /* FULL-SCREEN 3D Photorealistic Cabinet Stage */
+  .stage {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: url('cabinet.jpg') center/100% 100% no-repeat;
+    overflow: hidden;
+  }
+
+  /* Larger Info button at top right to reopen Paytable anytime */
+  #infoBtn {
+    position: absolute;
+    top: 14px;
+    right: 12px;
+    z-index: 20;
+    padding: 8px 14px;
+    border-radius: 22px;
+    border: 2px solid #facc15;
+    background: rgba(15, 23, 42, 0.9);
+    color: #fde047;
+    font-size: 0.88rem;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.7);
+  }
+
+  /* Glass Reel Screen Window */
+  .screen {
+    position: absolute;
+    top: 37.2%;
+    left: 15.5%;
+    width: 69%;
+    height: 19.2%;
+    display: flex;
+    gap: 5px;
+    overflow: hidden;
+    border-radius: 8px;
+    z-index: 2;
+    perspective: 600px;
+    background: linear-gradient(180deg, rgba(2,6,23,0.92) 0%, rgba(15,23,42,0.42) 50%, rgba(2,6,23,0.92) 100%);
+    box-shadow: inset 0 12px 22px rgba(0,0,0,0.9), inset 0 -12px 22px rgba(0,0,0,0.9);
+  }
+
+  .payline {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 50%;
+    height: 1.5px;
+    transform: translateY(-50%);
+    background: rgba(186, 230, 253, 0.35);
+    box-shadow: 0 0 6px rgba(125, 211, 252, 0.32);
+    z-index: 6;
+    pointer-events: none;
+  }
+  .payline::before, .payline::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(186, 230, 253, 0.45);
+    background: rgba(8, 51, 68, 0.25);
+    transform: translateY(-50%);
+  }
+  .payline::before { left: 1px; }
+  .payline::after { right: 1px; }
+
+  /* Curved 3D Drum Reels with BIG Symbols */
+  .col {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 4px, transparent 4px 10px),
+      linear-gradient(180deg, rgba(0,0,0,0.82) 0%, rgba(16,42,99,0.22) 50%, rgba(0,0,0,0.82) 100%);
+    border-left: 1px solid rgba(250,204,21,0.28);
+    border-right: 1px solid rgba(250,204,21,0.28);
+    border-radius: 6px;
+    transform-style: preserve-3d;
+    transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .col.spin { filter: blur(1.8px); }
+  .col.glow {
+    box-shadow: inset 0 0 18px rgba(255, 42, 133, 0.55), 0 0 12px rgba(253, 224, 71, 0.55);
+  }
+  .cell {
+    width: 100%;
+    height: 33.33%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2.6rem, 11vw, 3.6rem);
+    line-height: 1;
+    transition: transform 0.12s ease;
+  }
+  .cell.top { opacity: 0.42; transform: perspective(240px) rotateX(40deg) scale(0.7); }
+  .cell.mid { transform: perspective(240px) rotateX(0deg) scale(1.1); z-index: 4; }
+  .cell.bot { opacity: 0.42; transform: perspective(240px) rotateX(-40deg) scale(0.7); }
+
+  .n7 {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(3rem, 13vw, 4.1rem);
+    line-height: 1;
+    color: #ef4444;
+    -webkit-text-stroke: 1.6px #fde047;
+    text-shadow: 0 0 10px #ff007f, 0 3px 5px #000;
+  }
+  .bar {
+    font-family: Impact, sans-serif;
+    font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+    letter-spacing: 1.2px;
+    color: #fde047;
+    border: 2px solid #f472b6;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: #020617;
+    box-shadow: 0 0 8px rgba(244,114,182,0.5);
+  }
+
+  #spark {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* LARGER ALIGNED BALANCE / WIN / SPINS */
+  .hud {
+    position: absolute;
+    top: 57.5%;
+    left: 15.8%;
+    width: 68.4%;
+    height: 3.8%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    z-index: 4;
+    align-items: center;
+    text-align: center;
+    font-size: clamp(1.05rem, 4.2vw, 1.3rem);
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 5px #000;
+    padding-top: 4px;
+  }
+  #b { color: #4ade80; }
+  #w { color: #fde047; }
+  #s { color: #f472b6; }
+
+  /* Clickable Physical Red Ball Lever */
+  .lever {
+    position: absolute;
+    top: 38%;
+    right: 1.5%;
+    width: 13%;
+    height: 22%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 6;
+  }
+
+  /* LARGER Status Message */
+  #msg {
+    position: absolute;
+    top: 66.0%;
+    left: 15%;
+    width: 70%;
+    height: 3.0%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(0.95rem, 3.8vw, 1.15rem);
+    font-weight: 900;
+    color: #fde047;
+    text-shadow: 0 0 10px rgba(250,204,21,0.6), 0 1px 3px #000;
+    z-index: 5;
+    pointer-events: none;
+    text-align: center;
+  }
+
+  /* BIGGER, PROPORTIONAL 3D ACRYLIC CASINO DECK BUTTONS */
+  .deck-btn {
+    position: absolute;
+    cursor: pointer;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.95);
+    user-select: none;
+    z-index: 10;
+    border-top: 1.5px solid rgba(255,255,255,0.85);
+    border-left: 1px solid rgba(255,255,255,0.4);
+    border-right: 1px solid rgba(0,0,0,0.6);
+    border-bottom: 1.5px solid rgba(0,0,0,0.85);
+    background:
+      linear-gradient(180deg,
+        rgba(255,255,255,0.52) 0%,
+        rgba(148,163,184,0.22) 22%,
+        rgba(30,41,59,0.94) 50%,
+        rgba(15,23,42,0.98) 100%);
+    box-shadow:
+      0 4px 0 #020617,
+      0 6px 12px rgba(0,0,0,0.92),
+      inset 0 2px 3px rgba(255,255,255,0.75),
+      inset 0 -3px 5px rgba(0,0,0,0.85);
+    transition: transform 0.06s, box-shadow 0.06s, background 0.12s;
+  }
+  .deck-btn:active {
+    transform: translateY(3px);
+    box-shadow:
+      0 1px 0 #020617,
+      0 2px 5px rgba(0,0,0,0.95),
+      inset 0 3px 6px rgba(0,0,0,0.9);
+  }
+  .deck-btn.on {
+    border-top-color: #ffe4e6;
+    color: #fff;
+    background:
+      linear-gradient(180deg,
+        rgba(255,190,220,0.98) 0%,
+        rgba(244,63,94,0.92) 32%,
+        rgba(190,24,93,0.96) 65%,
+        rgba(131,24,67,0.98) 100%);
+    box-shadow:
+      0 4px 0 #4c0519,
+      0 0 16px rgba(255,31,143,0.9),
+      inset 0 2px 4px rgba(255,255,255,0.95),
+      inset 0 -2px 4px rgba(0,0,0,0.5);
+  }
+
+  /* Left Pair: BET - / BET + */
+  #btnBetDown { top: 70.1%; left: 13.0%; width: 7.8%; height: 3.5%; font-size: clamp(1.3rem, 5.2vw, 1.65rem); }
+  #btnBetUp   { top: 70.1%; left: 21.6%; width: 7.8%; height: 3.5%; font-size: clamp(1.3rem, 5.2vw, 1.65rem); }
+
+  /* Center Key Matrix: Larger crisp text */
+  #btnAuto  { top: 69.3%; left: 30.8%; width: 7.7%; height: 2.9%; font-size: clamp(0.65rem, 2.5vw, 0.8rem); }
+  #btnTurbo { top: 69.3%; left: 39.0%; width: 7.7%; height: 2.9%; font-size: clamp(0.65rem, 2.5vw, 0.8rem); }
+  #btnMax   { top: 69.3%; left: 47.2%; width: 7.7%; height: 2.9%; font-size: clamp(0.65rem, 2.5vw, 0.8rem); }
+  #btnSnd   { top: 69.3%; left: 55.4%; width: 7.7%; height: 2.9%; font-size: clamp(0.85rem, 3.3vw, 1.05rem); }
+
+  #btnBet1  { top: 72.7%; left: 30.8%; width: 7.7%; height: 2.9%; font-size: clamp(0.75rem, 2.9vw, 0.92rem); }
+  #btnBet5  { top: 72.7%; left: 39.0%; width: 7.7%; height: 2.9%; font-size: clamp(0.75rem, 2.9vw, 0.92rem); }
+  #btnBet10 { top: 72.7%; left: 47.2%; width: 7.7%; height: 2.9%; font-size: clamp(0.75rem, 2.9vw, 0.92rem); }
+  #btnBet20 { top: 72.7%; left: 55.4%; width: 7.7%; height: 2.9%; font-size: clamp(0.75rem, 2.9vw, 0.92rem); }
+
+  /* Illuminated Round Physical 3D SPIN Button */
+  #spn {
+    position: absolute;
+    top: 69.1%;
+    left: 64.2%;
+    width: 12.6%;
+    height: 6.4%;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    border: 3px solid #fef08a;
+    background: radial-gradient(circle at 30% 25%, #ffd1dc 0%, #f43f5e 38%, #be123c 72%, #4c0519 100%);
+    color: #fff;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(1rem, 4.2vw, 1.35rem);
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px #000;
+    box-shadow:
+      0 5px 0 #4c0519,
+      0 8px 18px rgba(0,0,0,0.9),
+      0 0 22px rgba(244,63,94,0.95),
+      inset 0 4px 8px rgba(255,255,255,0.85),
+      inset 0 -4px 8px rgba(0,0,0,0.55);
+    transition: transform 0.06s, box-shadow 0.06s;
+  }
+  #spn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #4c0519, 0 0 12px rgba(244,63,94,0.85), inset 0 3px 6px rgba(0,0,0,0.7);
+  }
+  #spn:disabled { opacity: 0.75; filter: grayscale(0.25); }
+
+  /* LARGER Live Bet Badge */
+  #betBadge {
+    position: absolute;
+    top: 74.1%;
+    left: 13.0%;
+    width: 16.4%;
+    text-align: center;
+    font-size: clamp(0.9rem, 3.6vw, 1.12rem);
+    font-weight: 900;
+    color: #fde047;
+    text-shadow: 0 2px 4px #000;
+    z-index: 6;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- COMPACT NO-SCROLL PAYTABLE & INSTRUCTIONS INTRO SCREEN -->
+<div id="introWrap">
+  <div class="pt-card">
+    <div class="pt-title">777 ROYAL SLOTS</div>
+    <div class="pt-sub">Paytable &amp; How To Play</div>
+
+    <div class="pt-grid">
+      <div class="pt-row">
+        <div class="pt-syms"><span class="s7">7</span><span class="s7">7</span><span class="s7">7</span></div>
+        <div class="pt-pay jack">JACKPOT · 100× BET</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-syms"><span class="sbar">BAR</span><span class="sbar">BAR</span><span class="sbar">BAR</span></div>
+        <div class="pt-pay">30× BET</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-syms">👑👑👑</div>
+        <div class="pt-pay">14× BET</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-syms">🔔🔔🔔</div>
+        <div class="pt-pay">6× BET</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-syms">🍒🍒🍒</div>
+        <div class="pt-pay">4× BET</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-syms">💎💎💎</div>
+        <div class="pt-pay free">5 FREE SPINS (3× WIN!)</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-syms"><span class="s7">7</span><span class="s7">7</span><span class="any-txt">+ any</span></div>
+        <div class="pt-pay">4× BET</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-syms">🍒🍒<span class="any-txt">+ any</span></div>
+        <div class="pt-pay">1× BET</div>
+      </div>
+    </div>
+
+    <div class="pt-note">
+      <strong>Controls:</strong><br>
+      • Bet with <strong>− / +</strong>, <strong>R1–R20</strong>, or <strong>MAX</strong> (R50).<br>
+      • Tap <strong>SPIN</strong> or pull the <strong>red lever</strong> on the right.<br>
+      • <strong>AUTO</strong> = 25 spins · <strong>FAST</strong> = quick spin.<br>
+      • Center line pays all wins. Free spins triple every payout!
+    </div>
+  </div>
+
+  <button id="playNow" onclick="closeIntro()">PLAY NOW ▸</button>
+</div>
+
+<canvas id="fx"></canvas>
+
+<div class="stage">
+  <button id="infoBtn" onclick="openIntro()">ℹ PAYS</button>
+
+  <div class="screen">
+    <canvas id="spark"></canvas>
+    <div class="payline"></div>
+    <div class="col" id="c0"></div>
+    <div class="col" id="c1"></div>
+    <div class="col" id="c2"></div>
+  </div>
+
+  <button class="lever" onclick="ms()" aria-label="Pull Lever"></button>
+
+  <div class="hud">
+    <span id="b">R500</span>
+    <span id="w">R0</span>
+    <span id="s">0</span>
+  </div>
+
+  <div id="msg">Tap SPIN or pull lever!</div>
+  <div id="betBadge">BET: R5</div>
+
+  <button id="btnBetDown" class="deck-btn" onclick="cb(-1)">−</button>
+  <button id="btnBetUp" class="deck-btn" onclick="cb(1)">+</button>
+
+  <button id="btnAuto" class="deck-btn" onclick="ta()">AUTO</button>
+  <button id="btnTurbo" class="deck-btn" onclick="tt()">FAST</button>
+  <button id="btnMax" class="deck-btn" onclick="setBetIdx(5)">MAX</button>
+  <button id="btnSnd" class="deck-btn on" onclick="ts()">🔊</button>
+
+  <button id="btnBet1" class="deck-btn" onclick="setBetIdx(0)">R1</button>
+  <button id="btnBet5" class="deck-btn" onclick="setBetIdx(2)">R5</button>
+  <button id="btnBet10" class="deck-btn" onclick="setBetIdx(3)">R10</button>
+  <button id="btnBet20" class="deck-btn" onclick="setBetIdx(4)">R20</button>
+
+  <button id="spn" onclick="ms()">SPIN</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id),
+S = {7:'<span class="n7">7</span>', B:'<span class="bar">BAR</span>', D:'💎', K:'👑', L:'🔔', C:'🍒'},
+R = [...'CCCCCCCCCCCLLLLLLLLLLKKKKKKKDDDDDDBBBBB777'],
+P = {7:100, B:30, K:14, L:6, C:4, D:2},
+BETS = [1, 2, 5, 10, 20, 50];
+
+let bi=2, bal=500, sp=0, fs=0, go=0, tb=0, au=0,
+    pts=[], sparks=[], af=0, snd=1, ac=null, mt=null, step=0;
+
+const introWrap = $('introWrap');
+function closeIntro() {
+  introWrap.classList.add('hide');
+  setTimeout(() => introWrap.style.display = 'none', 380);
+  startMusic();
+}
+function openIntro() {
+  introWrap.style.display = 'flex';
+  setTimeout(() => introWrap.classList.remove('hide'), 10);
+}
+
+const cv=$('fx'), cx=cv.getContext('2d'),
+      sv=$('spark'), sx=sv.getContext('2d');
+const rs=()=>{
+  cv.width=innerWidth; cv.height=innerHeight;
+  sv.width=sv.offsetWidth||280; sv.height=sv.offsetHeight||150;
+};
+rs(); onresize=rs;
+
+function ensureAudio(){
+  if(!snd) return null;
+  try {
+    if(!ac) ac = new (AudioContext || webkitAudioContext)();
+    if(ac.state === 'suspended') ac.resume();
+    return ac;
+  } catch(e) { return null; }
+}
+function tone(f, d, t='sine', v=.06, delay=0){
+  const ctx=ensureAudio(); if(!ctx) return;
+  const now=ctx.currentTime+delay;
+  const o=ctx.createOscillator(), g=ctx.createGain();
+  o.type=t; o.frequency.setValueAtTime(f, now);
+  g.gain.setValueAtTime(v, now); g.gain.exponentialRampToValueAtTime(.001, now+d);
+  o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now+d);
+}
+function playReelThud(i){
+  const ctx=ensureAudio(); if(!ctx) return;
+  const o=ctx.createOscillator(), g=ctx.createGain();
+  o.type='triangle';
+  o.frequency.setValueAtTime(140+i*18, ctx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(48, ctx.currentTime+.14);
+  g.gain.setValueAtTime(.2, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime+.16);
+  o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+.17);
+  tone(520+i*165, .16, 'sine', .08, .02);
+}
+function playWinSound(jp){
+  const notes = jp ? [261.6,329.6,392,523.3,659.3,784,1046.5] : [392,493.9,587.3,784];
+  notes.forEach((n, idx)=>{
+    tone(n, .5, 'sawtooth', jp?.04:.025, idx*.05);
+    tone(n*2, .38, 'sine', .035, idx*.05);
+  });
+  for(let k=0; k<(jp?14:6); k++) tone(1400+Math.random()*1400, .09, 'sine', .03, .15+k*.07);
+}
+const chords=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[293.7,349.2,440,523.3],[196,246.9,293.7,349.2]],
+      bass=[130.8,110,146.8,98];
+function startMusic(){
+  if(mt || !snd) return;
+  mt=setInterval(()=>{
+    if(!snd) return;
+    const i=(step/4|0)%4;
+    if(step%2===0) tone(bass[i]*(step%4===2?1.25:1), .38, 'triangle', .028);
+    if(step%4===0||step%4===3) chords[i].forEach(n=>tone(n,.45,'sine',.011));
+    step++;
+  }, 320);
+}
+function ts(){
+  snd=!snd;
+  $('btnSnd').innerText = snd ? '🔊' : '🔇';
+  $('btnSnd').classList.toggle('on', !!snd);
+  if(snd) startMusic();
+}
+
+function burstReelSparks(colIdx, count=36){
+  const colW=sv.width/3;
+  const cx0=colIdx===null ? sv.width/2 : colW*colIdx+colW/2;
+  const cy0=sv.height/2;
+  for(let i=0; i<count; i++){
+    const a=Math.random()*Math.PI*2, spd=1.5+Math.random()*4;
+    sparks.push({
+      x:cx0+(Math.random()-.5)*18, y:cy0+(Math.random()-.5)*18,
+      vx:Math.cos(a)*spd, vy:Math.sin(a)*spd,
+      r:1.5+Math.random()*2.5,
+      c:Math.random()<.55 ? '#ff3b9a' : '#fde047', l:1
+    });
+  }
+  if(!af) loop();
+}
+function fx(jp){
+  burstReelSparks(null, jp?95:45);
+  for(let i=0; i<(jp?90:30); i++){
+    const a=-1.57+(Math.random()-.5)*2.0, v=jp?8+Math.random()*9:5+Math.random()*7;
+    const r=Math.random(), k=r<.52?'g':r<.76?'s':'c';
+    pts.push({
+      x:innerWidth/2, y:innerHeight*.42, vx:Math.cos(a)*v, vy:Math.sin(a)*v-2,
+      r:jp?11:9, f:Math.random()*6, k, l:1,
+      col:Math.random()<.5?'#dc2626':'#1d4ed8'
+    });
+  }
+  if(!af) loop();
+}
+function loop(){
+  af=1;
+  sx.clearRect(0,0,sv.width,sv.height);
+  sparks=sparks.filter(s=>{
+    s.x+=s.vx; s.y+=s.vy; s.vy+=.05; s.l-=.022;
+    sx.globalAlpha=Math.max(0,s.l); sx.fillStyle=s.c;
+    sx.beginPath(); sx.arc(s.x,s.y,s.r,0,6.28); sx.fill();
+    return s.l>0;
+  });
+  sx.globalAlpha=1;
+  cx.clearRect(0,0,cv.width,cv.height);
+  pts=pts.filter(p=>{
+    p.vy+=.3; p.x+=p.vx; p.y+=p.vy; p.f+=.2; p.l-=.009;
+    cx.save(); cx.translate(p.x,p.y); cx.scale(Math.cos(p.f),1); cx.globalAlpha=Math.max(0,p.l);
+    cx.beginPath(); cx.arc(0,0,p.r,0,6.28);
+    if(p.k==='c'){cx.fillStyle=p.col;cx.fill();cx.lineWidth=2.5;cx.setLineDash([4,3]);cx.strokeStyle='#fff';cx.stroke();}
+    else{cx.fillStyle=p.k==='g'?'#facc15':'#cbd5e1';cx.fill();cx.lineWidth=1.5;cx.strokeStyle='#fff';cx.stroke();}
+    cx.restore();
+    return p.y<cv.height+30 && p.l>0;
+  });
+  (pts.length || sparks.length) ? requestAnimationFrame(loop) : af=0;
+}
+
+const rnd = () => R[Math.random()*R.length|0];
+const setC = (i, t, m, b) => {
+  $('c'+i).innerHTML = `<div class="cell top">${S[t]}</div><div class="cell mid">${S[m]}</div><div class="cell bot">${S[b]}</div>`;
+};
+
+function ui(){
+  $('b').innerText = 'R'+bal;
+  $('betBadge').innerText = 'BET: R'+BETS[bi];
+  $('s').innerText = sp;
+  $('btnAuto').classList.toggle('on', !!au);
+  $('btnTurbo').classList.toggle('on', !!tb);
+}
+function cb(d){ if(!go && !fs){ bi=Math.max(0, Math.min(5, bi+d)); tone(440,.04,'triangle',.06); ui(); } }
+function setBetIdx(idx){ if(!go && !fs){ bi=idx; tone(480,.04,'triangle',.06); ui(); } }
+function tt(){ tb=!tb; ui(); }
+function ta(){ startMusic(); if(au){au=0;ui();}else{au=25;ui();if(!go)run();} }
+function ms(){ startMusic(); if(au){au=0;ui();}else run(); }
+function setOpening(){
+  setC(0,'L','7','C'); setC(1,'C','7','C'); setC(2,'D','K','C');
+  [0,1].forEach(k=>$('c'+k).classList.add('glow'));
+  $('c2').classList.remove('glow');
+}
+
+function run(){
+  const bet=BETS[bi], isf=fs>0;
+  if(go) return;
+  if(!isf && bal<bet){
+    bal = 500;
+    $('msg').innerText = 'Demo topped up to R500!';
+    ui();
+    return;
+  }
+  go=1; $('spn').disabled=1; sp++;
+  isf ? fs-- : (bal-=bet);
+  $('w').innerText='R0';
+  $('msg').innerText = isf ? 'FREE SPIN (3×)...' : 'Spinning...';
+  let m=[rnd(),rnd(),rnd()];
+  if(!isf && Math.random()<.015) m=['D','D','D'];
+  ui();
+  const st = tb ? [120,210,300] : [500,900,1320];
+  [0,1,2].forEach(i=>{
+    const el=$('c'+i);
+    el.classList.remove('glow'); el.classList.add('spin');
+    const tk=setInterval(()=>{
+      setC(i,rnd(),rnd(),rnd());
+      if(!tb && i===0) tone(880,.022,'square',.012);
+    }, tb?38:66);
+    setTimeout(()=>{
+      clearInterval(tk); el.classList.remove('spin');
+      setC(i, rnd(), m[i], rnd());
+      el.style.transform = 'translateY(6px)';
+      setTimeout(()=> el.style.transform = 'translateY(0)', 110);
+      if(!tb) playReelThud(i);
+      if(m[i]==='7' || m[i]==='D'){ el.classList.add('glow'); burstReelSparks(i,34); }
+      if(i===2){
+        let bw=0, msg='No win — spin again!', jp=0;
+        if(m[0]===m[1] && m[1]===m[2]){
+          bw=bet*P[m[0]];
+          if(m[0]==='D'){ fs+=5; msg='5 FREE SPINS (3×)!'; }
+          else if(m[0]==='7'){ jp=1; msg='JACKPOT! 3× 777!'; }
+          else msg='3× MATCH!';
+        } else if(m.filter(x=>x==='7').length===2){ bw=bet*4; msg='Two 7s!'; }
+        else if(m.filter(x=>x==='C').length===2){ bw=bet; msg='Two Cherries!'; }
+        const win=bw*(isf?3:1); bal+=win;
+        $('w').innerText='R'+win;
+        $('msg').innerText = win ? `${msg} Won R${win}!` : msg;
+        if(win||jp){
+          [0,1,2].forEach(k=>$('c'+k).classList.add('glow'));
+          fx(jp); playWinSound(jp);
+        }
+        go=0; $('spn').disabled=0; ui();
+        if(au){ au--; ui(); setTimeout(run, tb?150:600); }
+        else if(fs) setTimeout(run, tb?220:800);
+      }
+    }, st[i]);
+  });
+}
+
+setOpening();
+ui();
+</script>
+</body>
+</html>
